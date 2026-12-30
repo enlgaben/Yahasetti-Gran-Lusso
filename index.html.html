@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="hu" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yahasetti Scuderia &amp; Garage — Archivio Privato</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (római kőbe vésett luxus) & DM Sans (letisztult modern) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#070707',
+            charcoal: '#111110',
+            charcoalHover: '#161614',
+            ivory: '#F3EFE6',
+            mutedGold: '#A39B8B',
+            gold: {
+              DEFAULT: '#D4AF37',
+              light: '#F0D27A',
+              dark: '#9E7E1E',
+              border: 'rgba(212, 175, 55, 0.22)',
+              borderHover: 'rgba(240, 210, 122, 0.55)',
+            },
+          },
+          fontFamily: {
+            display: ['"Cinzel"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Bársony fekete Palazzo háttér finom arany fénnyel */
+    html, body {
+      background-color: #070707;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 55, 0.10), transparent 70%),
+        radial-gradient(circle at 85% 25%, rgba(240, 210, 122, 0.045), transparent 40%),
+        linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212, 175, 55, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+      color: #F3EFE6;
+      font-family: 'DM Sans', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    /* Gazdag olasz arany szöveggradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #F0D27A 0%, #D4AF37 50%, #A98622 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Vékony antik arany görgetősáv */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070707;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.28);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(240, 210, 122, 0.55);
+    }
+
+    /* Szűrőfül aktív aláhúzás */
+    .tab-btn {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: linear-gradient(90deg, #D4AF37, #F0D27A);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+    }
+    .tab-btn.active {
+      color: #F0D27A;
+    }
+    .tab-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    /* Járműkártya elegáns arany sarok és hover */
+    .vehicle-card {
+      position: relative;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(240, 210, 122, 0.55);
+      box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.9), 0 0 28px -12px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Átlós arany-fekete VENDUTO / ELKELT szalag */
+    .sold-ribbon {
+      position: absolute;
+      top: 50%;
+      left: -22%;
+      width: 144%;
+      transform: translateY(-50%) rotate(-12deg);
+      background: rgba(7, 7, 7, 0.88);
+      border-top: 1px solid #D4AF37;
+      border-bottom: 1px solid #D4AF37;
+      backdrop-filter: blur(4px);
+      text-align: center;
+      padding: 0.65rem 0;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.3em;
+      font-weight: 600;
+      color: #F0D27A;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Színminta kiválasztás gyűrű */
+    .swatch-btn {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .swatch-btn.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px #111110, 0 0 0 3.5px #F0D27A;
+    }
+
+    /* Modal animációk */
+    .modal-backdrop {
+      background: rgba(3, 3, 3, 0.82);
+      backdrop-filter: blur(8px);
+      animation: fadeIn 0.2s ease-out;
+    }
+    .modal-panel {
+      animation: slideUp 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- =========================
+       FEJLÉC (Palazzo Arany-Fekete)
+  ========================== -->
+  <header class="sticky top-0 z-30 border-b border-gold-border bg-obsidian/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- Bal: YS arany monogram + YAHASETTI / SCUDERIA & GARAGE -->
+      <a href="#" class="group flex items-center gap-3.5 focus:outline-none">
+        <div class="flex h-11 w-11 items-center justify-center rounded-sm border border-gold/55 bg-charcoal font-display text-lg font-semibold tracking-wider text-gold transition-all group-hover:border-gold-light group-hover:text-gold-light">
+          YS
+        </div>
+        <div class="leading-none">
+          <div class="font-display text-xl font-semibold tracking-[0.22em] text-ivory sm:text-2xl">YAHASETTI</div>
+          <div class="mt-1 text-[9px] font-medium tracking-[0.34em] text-gold uppercase">SCUDERIA &amp; GARAGE</div>
+        </div>
+      </a>
+
+      <!-- Jobb: PRIVÁT KONZULTÁCIÓ gomb -->
+      <button
+        id="headerContactBtn"
+        class="inline-flex items-center gap-2 rounded-sm border border-gold/45 bg-charcoal px-4 py-2.5 text-[11px] font-medium tracking-[0.18em] text-gold-light uppercase transition-all hover:border-gold-light hover:bg-gold hover:text-obsidian sm:px-5"
+      >
+        <span>Privát konzultáció</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================
+       FŐ TARTALOM
+  ========================== -->
+  <main class="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+
+    <!-- HERO SZEKCIÓ -->
+    <section class="border-b border-gold-border pb-12 pt-12 sm:pb-16 sm:pt-16">
+      <!-- Felső címke sor -->
+      <div class="flex flex-col gap-2 text-[10px] font-medium tracking-[0.28em] uppercase sm:flex-row sm:items-center sm:justify-between sm:text-[11px]">
+        <div class="text-gold">• EDIZIONE LIMITATA • ARTIGIANATO ITALIANO •</div>
+        <div class="text-mutedGold">MILANO / PRIVATE VAULT</div>
+      </div>
+
+      <!-- Fő hero elrendezés -->
+      <div class="mt-9 grid grid-cols-1 items-end gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <h1 class="font-display text-4xl font-semibold leading-[1.1] tracking-[0.06em] text-ivory sm:text-6xl lg:text-[66px]">
+            Ahol a fém.
+            <span class="text-gold-gradient mt-2 block">Örök művészetté válik.</span>
+          </h1>
+          <p class="mt-6 max-w-2xl text-sm leading-relaxed text-mutedGold sm:text-[15px]">
+            Ritka karosszériák, sorszámozott példányok és válogatott egyedi építések.
+            Olyanoknak, akik nem a tömeget követik, hanem a hagyományt őrzik.
+          </p>
+        </div>
+
+        <!-- Jobb oldali LA SCUDERIA blokk -->
+        <div class="border-t border-gold-border pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0 lg:text-right">
+          <div class="text-[10px] font-medium tracking-[0.35em] text-mutedGold uppercase">ARCHIVIO</div>
+          <div class="mt-1 font-display text-2xl font-medium tracking-[0.24em] text-gold-light sm:text-3xl">LA SCUDERIA</div>
+          <div class="mt-2 text-[10px] font-medium tracking-[0.26em] text-mutedGold uppercase">01 — ARCHIVIO PRIVATO</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAT SÁV -->
+    <section class="flex flex-col gap-2 border-b border-gold-border py-5 text-[11px] tracking-[0.18em] sm:flex-row sm:items-center sm:justify-between">
+      <div class="font-medium text-ivory">
+        <span id="heroTotalCount" class="font-display text-sm font-semibold text-gold-light">0</span>
+        kézzel válogatott jármű az archívumban
+      </div>
+      <div class="text-[10px] font-medium tracking-[0.22em] text-mutedGold uppercase">
+        HITELESÍTETT ADATLAPOK • 8 SZÖGŰ BEMUTATÓ
+      </div>
+    </section>
+
+    <!-- SZŰRŐK, KERESŐ ÉS RENDEZÉS -->
+    <section class="mt-8 flex flex-col gap-5 border-b border-gold-border pb-5 xl:flex-row xl:items-center xl:justify-between">
+      <!-- Kategória fülek (mobilbarát, horizontálisan görgethető) -->
+      <div class="flex items-center gap-5 overflow-x-auto pb-2 sm:gap-6 xl:flex-wrap xl:pb-0">
+        <button class="tab-btn active whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="all">
+          Összes <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countAll">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="limited">
+          Limitált széria <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countLimited">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="protected">
+          Különleges darab <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countProtected">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="motorcycles">
+          Motorok <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countMotorcycles">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="boats">
+          Hajók <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countBoats">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="planes">
+          Repülők <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countPlanes">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="helicopters">
+          Helikopterek <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countHelicopters">0</span>
+        </button>
+        <button class="tab-btn whitespace-nowrap pb-2 text-xs font-medium tracking-[0.14em] text-mutedGold uppercase sm:text-[13px]" data-filter="trucks">
+          Kamionok <span class="ml-1.5 rounded-sm border border-gold-border bg-charcoal px-1.5 py-0.5 text-[10px] text-gold-light" id="countTrucks">0</span>
+        </button>
+      </div>
+
+      <!-- Kereső és rendezés -->
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div class="relative flex-1 sm:w-64">
+          <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gold/70" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Típus vagy alváz-ID keresése..."
+            class="w-full rounded-sm border border-gold-border bg-charcoal py-2.5 pl-10 pr-4 text-xs text-ivory placeholder-mutedGold/70 transition-colors focus:border-gold-light focus:outline-none sm:text-[13px]"
+          />
+        </div>
+
+        <select
+          id="sortSelect"
+          class="rounded-sm border border-gold-border bg-charcoal px-4 py-2.5 text-xs font-medium text-ivory transition-colors focus:border-gold-light focus:outline-none sm:text-[13px]"
+        >
+          <option value="name">ABC szerint</option>
+          <option value="price_asc">Ár szerint növekvő</option>
+          <option value="price_desc">Ár szerint csökkenő</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- JÁRMŰKÁRTYA RÁCS -->
+    <section class="mt-9 grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" id="vehicleGrid">
+      <!-- JavaScript generálja -->
+    </section>
+
+    <!-- Üres találat üzenet -->
+    <div id="emptyState" class="mt-12 hidden rounded-sm border border-dashed border-gold-border bg-charcoal/70 px-6 py-14 text-center">
+      <div class="font-display text-xl tracking-[0.16em] text-gold-light uppercase">Nincs találat az archívumban</div>
+      <p class="mt-2 text-xs text-mutedGold">Próbálj másik típust, alváz-ID-t vagy válassz másik szűrőkategóriát.</p>
+    </div>
+  </main>
+
+  <!-- =========================
+       LÁBLÉC
+  ========================== -->
+  <footer class="border-t border-gold-border bg-charcoal/60">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-8 text-xs text-mutedGold sm:flex-row sm:px-8">
+      <div class="font-display text-sm tracking-[0.2em] text-ivory uppercase">Yahasetti Scuderia &amp; Garage</div>
+      <div>© 2026 Yahasetti Scuderia &amp; Garage — Minden jog fenntartva.</div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       RÉSZLETEK MODAL (8 nézetes galéria)
+  ========================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+    <div class="modal-backdrop absolute inset-0" data-close-modal="detailModal"></div>
+
+    <div class="modal-panel relative z-10 flex max-h-[94vh] w-full max-w-6xl flex-col overflow-hidden rounded-sm border border-gold/40 bg-charcoal shadow-2xl">
+      <!-- Modal fejléc -->
+      <div class="flex items-start justify-between border-b border-gold-border bg-obsidian/80 px-5 py-4 sm:px-7">
+        <div>
+          <div id="modalBreadcrumb" class="text-[10px] font-medium tracking-[0.24em] text-gold uppercase">
+            YAHASETTI / JÁRMŰ
+          </div>
+          <h2 id="modalTitle" class="mt-1 font-display text-xl font-semibold tracking-[0.06em] text-ivory sm:text-2xl">
+            Modell neve
+          </h2>
+        </div>
+        <button
+          data-close-modal="detailModal"
+          class="flex h-9 w-9 items-center justify-center rounded-sm border border-gold-border bg-charcoal text-mutedGold transition-colors hover:border-gold-light hover:text-gold-light"
+          aria-label="Bezárás"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal tartalom -->
+      <div class="grid grid-cols-1 gap-6 overflow-y-auto p-5 sm:p-7 lg:grid-cols-12">
+        <!-- Bal: 8 nézetes forgatható galéria -->
+        <div class="flex flex-col gap-4 lg:col-span-7">
+          <div
+            id="modalGalleryStage"
+            class="relative aspect-[16/10] w-full cursor-grab select-none overflow-hidden rounded-sm border border-gold-border bg-obsidian active:cursor-grabbing"
+          >
+            <div id="modalGalleryMedia" class="h-full w-full"></div>
+
+            <!-- Jelvény -->
+            <div id="modalCategoryBadge" class="absolute left-3.5 top-3.5 rounded-sm border border-gold/45 bg-obsidian/85 px-3 py-1 text-[10px] font-medium tracking-[0.2em] text-gold-light uppercase backdrop-blur-sm">
+              EDIZIONE LIMITATA
+            </div>
+
+            <!-- ID jelvény -->
+            <div id="modalIdBadge" class="absolute right-3.5 top-3.5 rounded-sm border border-gold-border bg-obsidian/85 px-3 py-1 text-[10px] font-medium tracking-wider text-ivory backdrop-blur-sm">
+              ID / 000000
+            </div>
+
+            <!-- Aktuális nézet -->
+            <div id="modalAngleLabel" class="absolute bottom-3.5 left-3.5 rounded-sm border border-gold-border bg-obsidian/85 px-3 py-1 text-[10px] font-medium tracking-[0.14em] text-ivory backdrop-blur-sm">
+              01 / 08 — Elöl
+            </div>
+
+            <!-- VENDUTO / ELKELT szalag -->
+            <div id="modalSoldRibbon" class="sold-ribbon hidden text-base sm:text-xl">VENDUTO / ELKELT</div>
+          </div>
+
+          <!-- 01–08 Nézetválasztó -->
+          <div class="grid grid-cols-4 gap-2 sm:grid-cols-8" id="modalThumbBar"></div>
+          <p class="text-center text-[11px] text-mutedGold">
+            Húzd oldalra a képet, válassz nézetet, vagy használd a <span class="font-semibold text-gold-light">←</span> / <span class="font-semibold text-gold-light">→</span> billentyűket.
+          </p>
+        </div>
+
+        <!-- Jobb: Adatlap és felszereltségi táblázat -->
+        <div class="flex flex-col justify-between gap-5 lg:col-span-5">
+          <div class="space-y-5">
+            <!-- Ár és státusz -->
+            <div class="rounded-sm border border-gold-border bg-obsidian/70 p-5">
+              <div class="flex items-center justify-between">
+                <span id="modalStatusPill" class="inline-flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.22em] text-gold-light uppercase">
+                  <span class="h-1.5 w-1.5 rounded-full bg-gold-light"></span> Elérhető
+                </span>
+                <span class="text-[9px] font-medium tracking-[0.26em] text-mutedGold uppercase">YAHASETTI</span>
+              </div>
+
+              <div class="mt-3 flex items-baseline gap-2.5">
+                <span id="modalPrice" class="font-display text-4xl font-semibold text-ivory">0 €</span>
+                <span class="text-[10px] font-medium tracking-[0.18em] text-mutedGold uppercase">Nettó</span>
+              </div>
+              <div id="modalCoupon" class="mt-1 text-xs text-mutedGold">Egyedi kuponnal</div>
+
+              <!-- Színminták -->
+              <div class="mt-4 flex items-center gap-2.5 border-t border-gold-border pt-4">
+                <div id="modalSwatches" class="flex items-center gap-2"></div>
+                <span class="text-[11px] text-mutedGold">Mentett fényezés</span>
+              </div>
+            </div>
+
+            <!-- Teljesítmény és tuning rács -->
+            <div>
+              <h3 class="mb-2.5 text-[10px] font-semibold tracking-[0.24em] text-gold uppercase">Teljesítmény &amp; Tuning</h3>
+              <div id="modalTuningGrid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+            </div>
+
+            <!-- Felszereltségi táblázat -->
+            <div>
+              <h3 class="mb-2.5 text-[10px] font-semibold tracking-[0.24em] text-gold uppercase">Felszereltség</h3>
+              <div id="modalFeaturesList" class="divide-y divide-gold-border rounded-sm border border-gold-border bg-obsidian/60 px-4"></div>
+            </div>
+          </div>
+
+          <!-- Kapcsolat sáv -->
+          <div class="rounded-sm border border-gold/35 bg-obsidian/80 p-4">
+            <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-[9px] font-semibold tracking-[0.24em] text-gold uppercase">Közvetlen érdeklődés</div>
+              <div id="modalContactName" class="font-display text-base font-medium tracking-wider text-ivory">Amaya Yahasetti</div>
+            </div>
+            <button
+              id="modalOpenContactBtn"
+                class="rounded-sm border border-gold/60 bg-gold px-4 py-2 text-[11px] font-semibold tracking-[0.14em] text-obsidian uppercase transition-colors hover:bg-gold-light"
+              >
+                Kapcsolat ↗
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       KAPCSOLAT MODAL
+  ========================== -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div class="modal-backdrop absolute inset-0" data-close-modal="contactModal"></div>
+
+    <div class="modal-panel relative z-10 w-full max-w-md overflow-hidden rounded-sm border border-gold/45 bg-charcoal p-6 shadow-2xl sm:p-7">
+      <div class="flex items-start justify-between">
+        <div>
+          <div class="text-[10px] font-medium tracking-[0.24em] text-gold uppercase">Privát konzultáció</div>
+          <h3 class="mt-1 font-display text-xl font-semibold tracking-wider text-ivory">Közvetlen érdeklődés</h3>
+        </div>
+        <button
+          data-close-modal="contactModal"
+          class="flex h-8 w-8 items-center justify-center rounded-sm border border-gold-border text-mutedGold transition-colors hover:border-gold-light hover:text-gold-light"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="mt-3 text-xs leading-relaxed text-mutedGold">
+        Kérjük, érdeklődéskor hivatkozz az alábbi alváz-ID azonosítóra. Egy kattintással kimásolhatod a vágólapra.
+      </p>
+
+      <div class="mt-5 rounded-sm border border-gold-border bg-obsidian/80 p-4">
+        <a
+          id="contactProfileLink"
+          href="https://forum.hl-rpg.eu/members/amaya-yahasetti.19074/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group -m-1.5 flex items-start justify-between gap-3 rounded-sm p-1.5 transition-colors hover:bg-gold/10 focus:outline-none focus:ring-1 focus:ring-gold-light"
+          title="Amaya Yahasetti fórumprofil megnyitása új lapon"
+        >
+          <div>
+            <div class="text-[10px] font-medium tracking-[0.2em] text-gold uppercase">Közvetlen érdeklődés</div>
+            <div id="contactPersonName" class="mt-1 font-display text-lg font-medium tracking-wider text-ivory transition-colors group-hover:text-gold-light">Amaya Yahasetti</div>
+            <div class="mt-0.5 text-xs text-mutedGold">Yahasetti Scuderia &amp; Garage · Privát fórum</div>
+          </div>
+          <span class="mt-1 inline-flex shrink-0 items-center gap-1 rounded-sm border border-gold/45 bg-charcoal px-2.5 py-1 text-[9px] font-semibold tracking-[0.18em] text-gold-light uppercase transition-colors group-hover:border-gold-light group-hover:bg-gold group-hover:text-obsidian">
+            <span>Fórumprofil</span>
+            <span aria-hidden="true">↗</span>
+          </span>
+        </a>
+
+        <div class="mt-4 flex items-center justify-between gap-2 rounded-sm border border-gold-border bg-charcoal px-3 py-2.5">
+          <span id="contactRefText" class="truncate text-xs font-medium text-ivory">IC Tel.: 126116243 — Yahasetti Scuderia</span>
+          <button
+            type="button"
+            id="copyRefBtn"
+            class="shrink-0 rounded-sm border border-gold/50 bg-gold/15 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-gold-light uppercase transition-colors hover:bg-gold hover:text-obsidian"
+          >
+            Másolás
+          </button>
+        </div>
+      </div>
+
+      <button
+        data-close-modal="contactModal"
+        class="mt-5 w-full rounded-sm border border-gold-border bg-obsidian py-2.5 text-[11px] font-medium tracking-[0.2em] text-ivory uppercase transition-colors hover:border-gold-light hover:text-gold-light"
+      >
+        Bezárás
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================
+       TOAST VISSZAJELZÉS
+  ========================== -->
+  <div
+    id="toast"
+    class="pointer-events-none fixed bottom-6 right-6 z-[60] translate-y-4 rounded-sm border border-gold/60 bg-obsidian/95 px-4 py-3 text-xs font-medium tracking-wide text-gold-light opacity-0 shadow-2xl backdrop-blur-md transition-all duration-300"
+  >
+    ✓ Hivatkozás vágólapra másolva.
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT: ADATOK ÉS LOGIKA
+  ========================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. JÁRMŰ ADATBÁZIS (6 részletes jármű)
+    // ---------------------------------------------------------
+    const VEHICLES = [
+      {
+        id: '278747',
+        name: 'Alpenwerk R3S CSL C80',
+        category: 'limited',
+        sold: true,
+        priceNet: 400,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#1E3A5F', '#0B0B0C', '#D4AF37', '#F3EFE6'],
+        tuning: {
+          engine: 3,
+          gearbox: 3,
+          brake: 3,
+          chip: 3,
+          extra: '5/5',
+          points: 30,
+        },
+        features: ['Metál', 'Motor típusa: N54B30', 'Kerámia fék', 'Carbon tető'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '283899',
+        name: 'Alpenwerk R3S CSL C81',
+        category: 'limited',
+        sold: false,
+        priceNet: 400,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#8B5A2B', '#7A1C1C', '#3F4246', '#D4AF37'],
+        tuning: {
+          engine: 3,
+          gearbox: 3,
+          brake: 3,
+          chip: 3,
+          extra: '0/5',
+          points: 25,
+        },
+        features: ['Airride', 'Menetmódválasztó', 'Metál', 'Neon', 'Turbó', 'Backfire', 'Motor típusa: N54B30', 'Nitró'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '300227',
+        name: 'Alpenwerk R3S EuroFighter A92',
+        category: 'limited',
+        sold: false,
+        priceNet: 150,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#EAE6DF', '#1A1A1A', '#2B3A42', '#D4AF37'],
+        tuning: {
+          engine: 0,
+          gearbox: 0,
+          brake: 0,
+          chip: 0,
+          extra: '0/5',
+          points: 5,
+        },
+        features: ['Alap kivitel', 'Gyűjtői állapot'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '311408',
+        name: 'Veloce GT Stradale R88',
+        category: 'protected',
+        sold: false,
+        priceNet: 620,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#9B1B1B', '#0E0E0F', '#D4AF37', '#F3EFE6'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 4,
+          extra: '5/5',
+          points: 40,
+        },
+        features: ['Kerámia fék', 'Carbon csomag', 'Airride', 'Menetmódválasztó', 'Turbó', 'Backfire', 'Nitró'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '295112',
+        name: 'Scuderia Monza Spider',
+        category: 'limited',
+        sold: false,
+        priceNet: 540,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#16302B', '#9B1B1B', '#C9A227', '#E8E3D9'],
+        tuning: {
+          engine: 3,
+          gearbox: 3,
+          brake: 3,
+          chip: 2,
+          extra: '3/5',
+          points: 28,
+        },
+        features: ['Nyitható tető', 'Metál', 'Airride', 'Backfire', 'Motor típusa: V8 Twin'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '308904',
+        name: 'Bellagio Coupé Edizione',
+        category: 'protected',
+        sold: true,
+        priceNet: 490,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#111110', '#5E2B2B', '#1C332D', '#C9B37E'],
+        tuning: {
+          engine: 4,
+          gearbox: 3,
+          brake: 4,
+          chip: 3,
+          extra: '4/5',
+          points: 34,
+        },
+        features: ['Metál', 'Alcantara belső', 'Airride', 'Turbó', 'Nitró'],
+        contactName: 'Amaya Yahasetti',
+      },
+      // Motorok
+      {
+        id: '412055',
+        name: 'Veloce Strada V4S Tricolore',
+        category: 'motorcycles',
+        sold: false,
+        priceNet: 210,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#9B1B1B', '#0B0B0C', '#D4AF37', '#F3EFE6'],
+        tuning: {
+          engine: 4,
+          gearbox: 3,
+          brake: 4,
+          chip: 3,
+          extra: '4/5',
+          points: 29,
+        },
+        features: ['Öhlins futómű', 'Brembo Stylema', 'Carbon idom', 'Quickshifter', 'Akrapovič'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '418902',
+        name: 'MV Agusta Bellagio Corsa 1000',
+        category: 'motorcycles',
+        sold: true,
+        priceNet: 265,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#111110', '#7A1C1C', '#C9A227', '#E8E3D9'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 4,
+          extra: '5/5',
+          points: 36,
+        },
+        features: ['Titán kipufogó', 'Alcantara ülés', 'Metál', 'Gyűjtői sorszám'],
+        contactName: 'Amaya Yahasetti',
+      },
+      // Hajók
+      {
+        id: '503118',
+        name: 'Riva Aquarama Imperiale Yacht',
+        category: 'boats',
+        sold: false,
+        priceNet: 1450,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#5C3A21', '#16302B', '#D4AF37', '#F3EFE6'],
+        tuning: {
+          engine: 4,
+          gearbox: 3,
+          brake: 3,
+          chip: 3,
+          extra: '5/5',
+          points: 42,
+        },
+        features: ['Mahagóni fedélzet', 'Twin V8 motor', 'Króm szerelvények', 'Bőr napozó'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '509840',
+        name: "Azimut Mare d'Oro 68",
+        category: 'boats',
+        sold: false,
+        priceNet: 1890,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#0E1A2B', '#F3EFE6', '#111110', '#C9A227'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 4,
+          extra: '5/5',
+          points: 48,
+        },
+        features: ['Carbon felépítmény', 'Jacuzzi fedélzet', 'Radar csomag', 'Teakfa borítás'],
+        contactName: 'Amaya Yahasetti',
+      },
+      // Repülők
+      {
+        id: '601724',
+        name: 'Piaggio Avanti Evo Nero',
+        category: 'planes',
+        sold: false,
+        priceNet: 3200,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#0B0B0C', '#D4AF37', '#EAE6DF', '#2B3A42'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 4,
+          extra: '5/5',
+          points: 50,
+        },
+        features: ['VIP kabin', 'Kettős légcsavar', 'Bőr fotelek', 'SatCom Wi-Fi'],
+        contactName: 'Amaya Yahasetti',
+      },
+      {
+        id: '607311',
+        name: "Gulfstream Stella d'Argento G700",
+        category: 'planes',
+        sold: false,
+        priceNet: 4850,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#C9C5BD', '#111110', '#D4AF37', '#1E3A5F'],
+        tuning: {
+          engine: 5,
+          gearbox: 4,
+          brake: 4,
+          chip: 5,
+          extra: '5/5',
+          points: 58,
+        },
+        features: ['Transzatlanti hatótáv', 'Privát háló', 'Panoráma ablakok', 'Arany intarzia'],
+        contactName: 'Amaya Yahasetti',
+      },
+      // Helikopterek
+      {
+        id: '704219',
+        name: 'AgustaWestland AW109 Grand Oro',
+        category: 'helicopters',
+        sold: false,
+        priceNet: 2750,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#111110', '#D4AF37', '#7A1C1C', '#EAE6DF'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 4,
+          extra: '5/5',
+          points: 46,
+        },
+        features: ['Dupla turbina', 'Hangszigetelt kabin', 'Autopilot', 'VIP bőr belső'],
+        contactName: 'Amaya Yahasetti',
+      },
+      // Kamionok
+      {
+        id: '802590',
+        name: 'Iveco Stralis S-Way Palazzo Edition',
+        category: 'trucks',
+        sold: false,
+        priceNet: 980,
+        couponText: 'Egyedi kuponnal',
+        colors: ['#111110', '#8B5A2B', '#D4AF37', '#1E3A5F'],
+        tuning: {
+          engine: 4,
+          gearbox: 4,
+          brake: 4,
+          chip: 3,
+          extra: '5/5',
+          points: 38,
+        },
+        features: ['Megasleeper fülke', 'Légrugós alváz', 'LED fényhíd', 'Króm kipufogó'],
+        contactName: 'Amaya Yahasetti',
+      },
+    ];
+
+    const CATEGORY_LABELS = {
+      limited: 'EDIZIONE LIMITATA',
+      protected: 'PEZZE UNICO',
+      motorcycles: 'MOTO DI LUSSO',
+      boats: 'NAUTICA IMPERIALE',
+      planes: 'AVIAZIONE PRIVATA',
+      helicopters: 'ELICOTTERO VIP',
+      trucks: 'TRASPORTO PALAZZO',
+    };
+
+    const ANGLES = ['Elöl', 'Elöl jobb', 'Jobb oldal', 'Hátul jobb', 'Hátul', 'Hátul bal', 'Bal oldal', 'Elöl bal'];
+
+    const state = {
+      filter: 'all',
+      search: '',
+      sort: 'name',
+      selectedColors: {},
+      activeVehicle: null,
+      activeAngle: 0,
+    };
+
+    VEHICLES.forEach((v) => {
+      state.selectedColors[v.id] = v.colors[0];
+    });
+
+    // ---------------------------------------------------------
+    // 2. SÖTÉT FEKETE-ARANY MÁRVÁNY SHOWROOM SVG GENERÁTOR
+    // ---------------------------------------------------------
+    function buildVehicleSilhouette(vehicle, colorHex, angleIndex) {
+      const sheenId = `url(#carSheen-${vehicle.id}-${angleIndex})`;
+
+      if (vehicle.category === 'motorcycles') {
+        return `
+          <!-- Sportmotor sziluett -->
+          <g fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.32" stroke-width="0.9">
+            <path d="M188 214 L214 176 L248 168 L286 184 L322 182 L338 202 L292 212 L242 214 Z" />
+            <path d="M188 214 L214 176 L248 168 L286 184 L322 182 L338 202 L292 212 L242 214 Z" fill="${sheenId}" />
+          </g>
+          <path d="M222 174 L242 158 L266 168 Z" fill="#090909" opacity="0.9" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="0.8" />
+          <line x1="210" y1="184" x2="180" y2="230" stroke="#D4AF37" stroke-opacity="0.7" stroke-width="3" />
+          <circle cx="180" cy="230" r="26" fill="#0A0A0A" />
+          <circle cx="180" cy="230" r="15" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.7" stroke-width="1.2" />
+          <circle cx="180" cy="230" r="4.5" fill="#D4AF37" />
+          <circle cx="338" cy="230" r="26" fill="#0A0A0A" />
+          <circle cx="338" cy="230" r="15" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.7" stroke-width="1.2" />
+          <circle cx="338" cy="230" r="4.5" fill="#D4AF37" />
+          <path d="M198 186 L212 182 L210 190 Z" fill="#F0D27A" />
+          <path d="M332 186 L342 189 L336 196 Z" fill="#B91C1C" />
+        `;
+      }
+
+      if (vehicle.category === 'boats') {
+        return `
+          <!-- Luxus jacht / hajó sziluett -->
+          <g fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.32" stroke-width="0.9">
+            <path d="M108 206 L418 206 L388 238 L142 238 Z" />
+            <path d="M108 206 L418 206 L388 238 L142 238 Z" fill="${sheenId}" />
+          </g>
+          <path d="M172 206 L210 174 L336 174 L366 206 Z" fill="#181614" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1" />
+          <path d="M214 182 L322 182 L338 198 L200 198 Z" fill="#090909" stroke="#F0D27A" stroke-opacity="0.35" stroke-width="0.7" />
+          <line x1="128" y1="216" x2="404" y2="216" stroke="#F0D27A" stroke-opacity="0.65" stroke-width="1.5" />
+          <path d="M242 174 L268 148 L276 148 L260 174 Z" fill="#D4AF37" opacity="0.7" />
+        `;
+      }
+
+      if (vehicle.category === 'planes') {
+        return `
+          <!-- Magánrepülő sziluett -->
+          <g fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.32" stroke-width="0.9">
+            <path d="M98 198 C126 184, 178 182, 232 182 L352 182 L396 142 L416 142 L386 190 L414 202 L384 208 L156 208 C126 208, 102 204, 98 198 Z" />
+            <path d="M98 198 C126 184, 178 182, 232 182 L352 182 L396 142 L416 142 L386 190 L414 202 L384 208 L156 208 C126 208, 102 204, 98 198 Z" fill="${sheenId}" />
+          </g>
+          <!-- Szárnyak -->
+          <path d="M222 196 L310 226 L262 226 L186 196 Z" fill="#181614" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="0.9" />
+          <!-- Pilótafülke és kabin ablakok -->
+          <path d="M124 192 L152 186 L158 194 L124 196 Z" fill="#090909" stroke="#F0D27A" stroke-opacity="0.4" stroke-width="0.7" />
+          <g fill="#F0D27A" opacity="0.8">
+            <circle cx="192" cy="193" r="3" />
+            <circle cx="216" cy="193" r="3" />
+            <circle cx="240" cy="193" r="3" />
+            <circle cx="264" cy="193" r="3" />
+            <circle cx="288" cy="193" r="3" />
+            <circle cx="312" cy="193" r="3" />
+          </g>
+          <!-- Futómű -->
+          <line x1="158" y1="208" x2="158" y2="232" stroke="#D4AF37" stroke-width="2" />
+          <circle cx="158" cy="234" r="6" fill="#0A0A0A" stroke="#D4AF37" stroke-width="1" />
+          <line x1="254" y1="208" x2="254" y2="232" stroke="#D4AF37" stroke-width="2" />
+          <circle cx="254" cy="234" r="7" fill="#0A0A0A" stroke="#D4AF37" stroke-width="1" />
+        `;
+      }
+
+      if (vehicle.category === 'helicopters') {
+        return `
+          <!-- VIP helikopter sziluett -->
+          <line x1="118" y1="138" x2="368" y2="138" stroke="#F0D27A" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+          <line x1="242" y1="138" x2="242" y2="162" stroke="#D4AF37" stroke-width="4" />
+          <g fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.32" stroke-width="0.9">
+            <path d="M148 202 C156 172, 198 158, 254 160 L306 168 L398 176 L418 154 L428 158 L412 186 L312 196 L284 212 L176 212 C158 212, 146 208, 148 202 Z" />
+            <path d="M148 202 C156 172, 198 158, 254 160 L306 168 L398 176 L418 154 L428 158 L412 186 L312 196 L284 212 L176 212 C158 212, 146 208, 148 202 Z" fill="${sheenId}" />
+          </g>
+          <path d="M164 196 C172 174, 206 166, 232 168 L232 196 Z" fill="#090909" stroke="#F0D27A" stroke-opacity="0.35" stroke-width="0.8" />
+          <rect x="242" y="172" width="38" height="22" rx="3" fill="#090909" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="0.8" />
+          <!-- Farokrotor -->
+          <circle cx="418" cy="170" r="14" fill="none" stroke="#F0D27A" stroke-width="1.5" stroke-dasharray="4 3" />
+          <!-- Talpak -->
+          <line x1="186" y1="212" x2="180" y2="232" stroke="#D4AF37" stroke-width="2.2" />
+          <line x1="262" y1="212" x2="268" y2="232" stroke="#D4AF37" stroke-width="2.2" />
+          <path d="M158 232 L292 232 Q302 232 308 224" fill="none" stroke="#F0D27A" stroke-width="2.8" stroke-linecap="round" />
+        `;
+      }
+
+      if (vehicle.category === 'trucks') {
+        return `
+          <!-- Palazzo kamion / vontató sziluett -->
+          <g fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.32" stroke-width="0.9">
+            <path d="M132 222 L132 168 L166 138 L216 138 L216 222 Z" />
+            <rect x="224" y="128" width="178" height="94" rx="3" />
+            <path d="M132 222 L132 168 L166 138 L216 138 L216 222 Z" fill="${sheenId}" />
+            <rect x="224" y="128" width="178" height="94" rx="3" fill="${sheenId}" />
+          </g>
+          <path d="M140 166 L168 144 L204 144 L204 166 Z" fill="#090909" stroke="#F0D27A" stroke-opacity="0.35" stroke-width="0.8" />
+          <line x1="234" y1="178" x2="392" y2="178" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="1.5" />
+          <path d="M132 204 L148 204 L148 214 L132 214 Z" fill="#F0D27A" />
+          <g>
+            <circle cx="174" cy="228" r="21" fill="#0A0A0A" />
+            <circle cx="174" cy="228" r="12" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1" />
+            <circle cx="174" cy="228" r="4" fill="#D4AF37" />
+          </g>
+          <g>
+            <circle cx="322" cy="228" r="21" fill="#0A0A0A" />
+            <circle cx="322" cy="228" r="12" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1" />
+            <circle cx="322" cy="228" r="4" fill="#D4AF37" />
+          </g>
+          <g>
+            <circle cx="372" cy="228" r="21" fill="#0A0A0A" />
+            <circle cx="372" cy="228" r="12" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="1" />
+            <circle cx="372" cy="228" r="4" fill="#D4AF37" />
+          </g>
+        `;
+      }
+
+      // Alapértelmezett: sportautó sziluett
+      return `
+        <path d="M122 212 C128 192, 152 184, 184 180 L214 152 C232 140, 294 139, 326 156 L362 178 C386 184, 404 195, 406 212 L404 226 C404 230, 398 232, 390 232 L134 232 C126 232, 120 228, 122 212 Z" fill="${colorHex}" stroke="#F0D27A" stroke-opacity="0.28" stroke-width="0.9" />
+        <path d="M122 212 C128 192, 152 184, 184 180 L214 152 C232 140, 294 139, 326 156 L362 178 C386 184, 404 195, 406 212 L404 226 C404 230, 398 232, 390 232 L134 232 C126 232, 120 228, 122 212 Z" fill="${sheenId}" />
+        <path d="M196 177 L220 156 C235 147, 286 146, 314 159 L342 177 Z" fill="#090909" opacity="0.88" />
+        <line x1="274" y1="150" x2="270" y2="177" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="1.5" />
+        <path d="M126 202 L149 198 L146 206 L124 209 Z" fill="#F0D27A" opacity="0.95" />
+        <path d="M394 196 L404 200 L402 208 L390 205 Z" fill="#B91C1C" opacity="0.95" />
+        <g>
+          <circle cx="182" cy="230" r="24" fill="#0A0A0A" />
+          <circle cx="182" cy="230" r="14.5" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="1" />
+          <circle cx="182" cy="230" r="4.8" fill="#D4AF37" />
+        </g>
+        <g>
+          <circle cx="348" cy="230" r="24" fill="#0A0A0A" />
+          <circle cx="348" cy="230" r="14.5" fill="#2A2722" stroke="#D4AF37" stroke-opacity="0.6" stroke-width="1" />
+          <circle cx="348" cy="230" r="4.8" fill="#D4AF37" />
+        </g>
+      `;
+    }
+
+    function buildShowroomSVG(vehicle, colorHex, angleIndex = 0) {
+      const angleShift = [-18, -9, 0, 9, 18, 9, 0, -9][angleIndex] || 0;
+      const bodyFlip = angleIndex >= 4 ? 'transform="translate(520,0) scale(-1,1)"' : '';
+      const floorRx = angleIndex === 2 || angleIndex === 6 ? 186 : 172;
+
+      return `
+        <svg viewBox="0 0 520 310" class="h-full w-full object-cover" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${vehicle.name}">
+          <defs>
+            <linearGradient id="darkWall-${vehicle.id}-${angleIndex}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0A0A09" />
+              <stop offset="65%" stop-color="#141311" />
+              <stop offset="100%" stop-color="#0B0A09" />
+            </linearGradient>
+            <radialGradient id="goldSpot-${vehicle.id}-${angleIndex}" cx="50%" cy="22%" r="58%">
+              <stop offset="0%" stop-color="#F0D27A" stop-opacity="0.22" />
+              <stop offset="55%" stop-color="#D4AF37" stop-opacity="0.06" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="marbleFloor-${vehicle.id}-${angleIndex}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#171614" />
+              <stop offset="100%" stop-color="#070707" />
+            </linearGradient>
+            <linearGradient id="carSheen-${vehicle.id}-${angleIndex}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32" />
+              <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.03" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.45" />
+            </linearGradient>
+          </defs>
+
+          <!-- Háttérfal -->
+          <rect width="520" height="310" fill="url(#darkWall-${vehicle.id}-${angleIndex})" />
+          <rect width="520" height="310" fill="url(#goldSpot-${vehicle.id}-${angleIndex})" />
+
+          <!-- Palazzo függőleges arany díszcsíkok -->
+          <g stroke="#D4AF37" stroke-width="0.6" opacity="0.25">
+            <line x1="68" y1="0" x2="68" y2="210" />
+            <line x1="128" y1="0" x2="128" y2="210" />
+            <line x1="392" y1="0" x2="392" y2="210" />
+            <line x1="452" y1="0" x2="452" y2="210" />
+          </g>
+
+          <!-- Fekete-arany márvány padló -->
+          <rect y="206" width="520" height="104" fill="url(#marbleFloor-${vehicle.id}-${angleIndex})" />
+          <g stroke="#D4AF37" stroke-width="0.7" fill="none" opacity="0.22">
+            <path d="M0 245 Q90 228 175 256 T355 242 T520 264" />
+            <path d="M40 310 Q140 272 250 288 T460 275" />
+            <path d="M210 212 Q285 224 360 210" opacity="0.6" />
+          </g>
+
+          <!-- Központi pódium gyűrű -->
+          <ellipse cx="260" cy="240" rx="${floorRx}" ry="28" fill="#12110F" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.2" />
+
+          <!-- Középső falpanel: arany YAHASETTI felirat -->
+          <rect x="166" y="34" width="188" height="72" rx="2" fill="#0B0A09" stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1" />
+          <rect x="171" y="39" width="178" height="62" rx="1" fill="none" stroke="#F0D27A" stroke-opacity="0.18" stroke-width="0.8" />
+          <text x="260" y="70" text-anchor="middle" fill="#F0D27A" font-family="Cinzel, Georgia, serif" font-size="20" font-weight="600" letter-spacing="5">YAHASETTI</text>
+          <text x="260" y="87" text-anchor="middle" fill="#A39B8B" font-family="DM Sans, sans-serif" font-size="6.4" letter-spacing="3.5" font-weight="500">SCUDERIA &amp; GARAGE</text>
+
+          <!-- Árnyék -->
+          <ellipse cx="${260 + angleShift * 0.4}" cy="241" rx="134" ry="15" fill="#000000" opacity="0.72" />
+
+          <!-- Kategória-specifikus jármű sziluett -->
+          <g ${bodyFlip} transform="translate(${angleShift}, 0)">
+            ${buildVehicleSilhouette(vehicle, colorHex, angleIndex)}
+          </g>
+        </svg>
+      `;
+    }
+
+    // ---------------------------------------------------------
+    // 3. SZŰRÉS ÉS RENDERELÉS
+    // ---------------------------------------------------------
+    function getFilteredVehicles() {
+      const q = state.search.trim().toLowerCase();
+      return VEHICLES.filter((v) => {
+        const matchesCat = state.filter === 'all' || v.category === state.filter;
+        const matchesSearch = !q || v.name.toLowerCase().includes(q) || v.id.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      }).sort((a, b) => {
+        if (state.sort === 'price_asc') return a.priceNet - b.priceNet;
+        if (state.sort === 'price_desc') return b.priceNet - a.priceNet;
+        return a.name.localeCompare(b.name, 'hu');
+      });
+    }
+
+    function updateCounts() {
+      const countByCat = (cat) => VEHICLES.filter((v) => v.category === cat).length;
+
+      document.getElementById('heroTotalCount').textContent = VEHICLES.length;
+      document.getElementById('countAll').textContent = VEHICLES.length;
+      document.getElementById('countLimited').textContent = countByCat('limited');
+      document.getElementById('countProtected').textContent = countByCat('protected');
+      document.getElementById('countMotorcycles').textContent = countByCat('motorcycles');
+      document.getElementById('countBoats').textContent = countByCat('boats');
+      document.getElementById('countPlanes').textContent = countByCat('planes');
+      document.getElementById('countHelicopters').textContent = countByCat('helicopters');
+      document.getElementById('countTrucks').textContent = countByCat('trucks');
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('vehicleGrid');
+      const empty = document.getElementById('emptyState');
+      const items = getFilteredVehicles();
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = items
+        .map((v) => {
+          const activeColor = state.selectedColors[v.id] || v.colors[0];
+          const badgeLabel = CATEGORY_LABELS[v.category] || 'EDIZIONE LIMITATA';
+
+          const swatchesHTML = v.colors
+            .map(
+              (c) => `
+              <button
+                type="button"
+                class="swatch-btn h-5 w-5 rounded-full border border-ivory/25 ${c === activeColor ? 'active' : ''}"
+                style="background-color: ${c};"
+                data-swatch-vehicle="${v.id}"
+                data-swatch-color="${c}"
+                title="Szín: ${c}"
+              ></button>`
+            )
+            .join('');
+
+          const tagsHTML = v.features
+            .slice(0, 6)
+            .map(
+              (f) => `<span class="rounded-sm border border-gold-border bg-obsidian/70 px-2 py-0.5 text-[10px] font-medium text-mutedGold">${f}</span>`
+            )
+            .join('');
+
+          return `
+            <article class="vehicle-card flex flex-col overflow-hidden rounded-sm border border-gold-border bg-charcoal">
+              <!-- Showroom kép -->
+              <div class="relative aspect-[16/10] cursor-pointer overflow-hidden border-b border-gold-border bg-obsidian ${v.sold ? 'grayscale-[85%] opacity-85' : ''}" data-open-vehicle="${v.id}">
+                <div class="h-full w-full transition-transform duration-500 hover:scale-[1.03]">
+                  ${buildShowroomSVG(v, activeColor, 0)}
+                </div>
+
+                <div class="absolute left-3 top-3 rounded-sm border border-gold/45 bg-obsidian/85 px-2.5 py-1 text-[9px] font-semibold tracking-[0.2em] text-gold-light uppercase backdrop-blur-sm">
+                  ${badgeLabel}
+                </div>
+
+                <div class="absolute right-3 top-3 rounded-sm border border-gold-border bg-obsidian/85 px-2.5 py-1 text-[9px] font-medium tracking-wider text-ivory">
+                  ID / ${v.id}
+                </div>
+
+                <div class="absolute bottom-3 left-3 rounded-sm border border-gold-border bg-obsidian/85 px-2.5 py-0.5 text-[9px] font-medium text-mutedGold">
+                  01 / 08 — Elöl
+                </div>
+
+                ${v.sold ? `<div class="sold-ribbon text-sm sm:text-base">VENDUTO / ELKELT</div>` : ''}
+              </div>
+
+              <!-- Kártya tartalom -->
+              <div class="flex flex-1 flex-col p-5">
+                <div class="text-[10px] font-medium tracking-[0.22em] text-gold uppercase">
+                  ${badgeLabel} / ${v.id}
+                </div>
+                <h3 class="mt-1.5 cursor-pointer font-display text-lg font-semibold tracking-[0.04em] text-ivory transition-colors hover:text-gold-light" data-open-vehicle="${v.id}">
+                  ${v.name}
+                </h3>
+
+                <!-- Színminták -->
+                <div class="mt-3.5 flex items-center gap-2.5">
+                  <div class="flex items-center gap-1.5">${swatchesHTML}</div>
+                  <span class="text-[10px] text-mutedGold">Mentett fényezés</span>
+                </div>
+
+                <!-- 2x3 Tuning rács -->
+                <div class="mt-4 grid grid-cols-3 gap-2 rounded-sm border border-gold-border bg-obsidian/65 p-3 text-[11px]">
+                  <div><span class="text-mutedGold">Motor:</span> <strong class="text-ivory">${v.tuning.engine}</strong></div>
+                  <div><span class="text-mutedGold">Váltó:</span> <strong class="text-ivory">${v.tuning.gearbox}</strong></div>
+                  <div><span class="text-mutedGold">Fék:</span> <strong class="text-ivory">${v.tuning.brake}</strong></div>
+                  <div><span class="text-mutedGold">Chip:</span> <strong class="text-ivory">${v.tuning.chip}</strong></div>
+                  <div><span class="text-mutedGold">Extra:</span> <strong class="text-ivory">${v.tuning.extra}</strong></div>
+                  <div><span class="text-mutedGold">Pont:</span> <strong class="text-gold-light">${v.tuning.points}</strong></div>
+                </div>
+
+                <!-- Felszereltség címkék -->
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${tagsHTML}
+                </div>
+
+                <!-- Láb: Ár és ADATLAP gomb -->
+                <div class="mt-auto flex items-end justify-between border-t border-gold-border pt-4 mt-5">
+                  <div>
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="font-display text-2xl font-semibold ${v.sold ? 'text-mutedGold line-through decoration-gold' : 'text-gold-light'}">
+                        ${v.priceNet} €
+                      </span>
+                    </div>
+                    <div class="mt-0.5 text-[10px] font-medium tracking-wider ${v.sold ? 'text-gold uppercase' : 'text-mutedGold'}">
+                      ${v.sold ? 'VENDUTO / ELKELT' : 'NETTÓ • Egyedi kuponnal'}
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-open-vehicle="${v.id}"
+                    class="inline-flex items-center gap-1 rounded-sm border border-gold/45 bg-obsidian px-3.5 py-2 text-[10px] font-semibold tracking-[0.16em] text-gold-light uppercase transition-colors hover:border-gold-light hover:bg-gold hover:text-obsidian"
+                  >
+                    ADATLAP ↗
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // ---------------------------------------------------------
+    // 4. RÉSZLETEK MODAL & 8 NÉZETES GALÉRIA
+    // ---------------------------------------------------------
+    function renderModalGallery() {
+      const v = state.activeVehicle;
+      if (!v) return;
+      const color = state.selectedColors[v.id] || v.colors[0];
+      document.getElementById('modalGalleryMedia').innerHTML = buildShowroomSVG(v, color, state.activeAngle);
+
+      const num = String(state.activeAngle + 1).padStart(2, '0');
+      document.getElementById('modalAngleLabel').textContent = `${num} / 08 — ${ANGLES[state.activeAngle]}`;
+
+      document.getElementById('modalThumbBar').innerHTML = ANGLES.map((label, idx) => {
+        const active = idx === state.activeAngle;
+        return `
+          <button
+            type="button"
+            data-angle="${idx}"
+            class="rounded-sm border py-1.5 text-[10px] font-semibold transition-colors ${
+              active
+                ? 'border-gold-light bg-gold text-obsidian'
+                : 'border-gold-border bg-obsidian text-mutedGold hover:border-gold hover:text-gold-light'
+            }"
+            title="${label}"
+          >
+            ${String(idx + 1).padStart(2, '0')}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(vehicleId) {
+      const v = VEHICLES.find((item) => item.id === vehicleId);
+      if (!v) return;
+      state.activeVehicle = v;
+      state.activeAngle = 0;
+
+      const badgeLabel = CATEGORY_LABELS[v.category] || 'EDIZIONE LIMITATA';
+      document.getElementById('modalBreadcrumb').textContent = `YAHASETTI SCUDERIA / ALVÁZ-ID ${v.id}`;
+      document.getElementById('modalTitle').textContent = v.name;
+      document.getElementById('modalCategoryBadge').textContent = badgeLabel;
+      document.getElementById('modalIdBadge').textContent = `ID / ${v.id}`;
+
+      const stage = document.getElementById('modalGalleryStage');
+      const soldRibbon = document.getElementById('modalSoldRibbon');
+      const statusPill = document.getElementById('modalStatusPill');
+      const priceEl = document.getElementById('modalPrice');
+
+      if (v.sold) {
+        stage.classList.add('grayscale-[85%]');
+        soldRibbon.classList.remove('hidden');
+        statusPill.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-gold"></span> Venduto / Elkelt`;
+        priceEl.className = 'font-display text-4xl font-semibold text-mutedGold line-through decoration-gold';
+      } else {
+        stage.classList.remove('grayscale-[85%]');
+        soldRibbon.classList.add('hidden');
+        statusPill.innerHTML = `<span class="h-1.5 w-1.5 rounded-full bg-gold-light"></span> Elérhető`;
+        priceEl.className = 'font-display text-4xl font-semibold text-gold-light';
+      }
+
+      priceEl.textContent = `${v.priceNet} €`;
+      document.getElementById('modalCoupon').textContent = 'NETTÓ • ' + v.couponText;
+      document.getElementById('modalContactName').textContent = v.contactName;
+
+      // Színek modalban
+      const activeColor = state.selectedColors[v.id] || v.colors[0];
+      document.getElementById('modalSwatches').innerHTML = v.colors
+        .map(
+          (c) => `
+          <button
+            type="button"
+            class="swatch-btn h-5 w-5 rounded-full border border-ivory/25 ${c === activeColor ? 'active' : ''}"
+            style="background-color: ${c};"
+            data-modal-color="${c}"
+          ></button>`
+        )
+        .join('');
+
+      // Tuning rács
+      const tuningItems = [
+        ['Motor', v.tuning.engine],
+        ['Váltó', v.tuning.gearbox],
+        ['Fék', v.tuning.brake],
+        ['Chip', v.tuning.chip],
+        ['Extra', v.tuning.extra],
+        ['Tuningpont', v.tuning.points],
+      ];
+      document.getElementById('modalTuningGrid').innerHTML = tuningItems
+        .map(
+          ([k, val]) => `
+          <div class="rounded-sm border border-gold-border bg-obsidian/70 px-3 py-2 text-center">
+            <div class="text-[9px] font-medium tracking-wider text-mutedGold uppercase">${k}</div>
+            <div class="mt-0.5 font-display text-sm font-semibold text-gold-light">${val}</div>
+          </div>`
+        )
+        .join('');
+
+      // Felszereltségi táblázat
+      document.getElementById('modalFeaturesList').innerHTML = v.features
+        .map(
+          (f) => `
+          <div class="flex items-center justify-between py-2.5 text-xs">
+            <span class="text-mutedGold">${f.includes(':') ? f.split(':')[0] : f}</span>
+            <span class="font-semibold text-gold-light">${f.includes(':') ? f.split(':')[1].trim() : 'Van'}</span>
+          </div>`
+        )
+        .join('');
+
+      renderModalGallery();
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function openContactModal(vehicle = null) {
+      const refText = vehicle
+        ? `IC Tel.: 126116243 — ${vehicle.name} (ID: ${vehicle.id})`
+        : 'IC Tel.: 126116243 — Yahasetti Scuderia';
+      const contactName = vehicle ? vehicle.contactName : 'Amaya Yahasetti';
+      document.getElementById('contactPersonName').textContent = contactName;
+      document.getElementById('contactProfileLink').setAttribute('title', `${contactName} fórumprofil megnyitása új lapon`);
+      document.getElementById('contactRefText').textContent = refText;
+
+      const modal = document.getElementById('contactModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (document.getElementById('detailModal').classList.contains('hidden')) {
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    // Toast értesítés
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // ---------------------------------------------------------
+    // 5. ESEMÉNYKEZELŐK
+    // ---------------------------------------------------------
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.filter = btn.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderGrid();
+    });
+
+    document.getElementById('vehicleGrid').addEventListener('click', (e) => {
+      const swatch = e.target.closest('[data-swatch-vehicle]');
+      if (swatch) {
+        state.selectedColors[swatch.dataset.swatchVehicle] = swatch.dataset.swatchColor;
+        renderGrid();
+        return;
+      }
+      const opener = e.target.closest('[data-open-vehicle]');
+      if (opener) {
+        openDetailModal(opener.dataset.openVehicle);
+      }
+    });
+
+    document.getElementById('modalThumbBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-angle]');
+      if (btn) {
+        state.activeAngle = Number(btn.dataset.angle);
+        renderModalGallery();
+      }
+    });
+
+    document.getElementById('modalSwatches').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-modal-color]');
+      if (btn && state.activeVehicle) {
+        state.selectedColors[state.activeVehicle.id] = btn.dataset.modalColor;
+        document.querySelectorAll('[data-modal-color]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderModalGallery();
+        renderGrid();
+      }
+    });
+
+    document.getElementById('headerContactBtn').addEventListener('click', () => openContactModal(null));
+    document.getElementById('modalOpenContactBtn').addEventListener('click', () => openContactModal(state.activeVehicle));
+
+    document.querySelectorAll('[data-close-modal]').forEach((el) => {
+      el.addEventListener('click', () => closeModal(el.dataset.closeModal));
+    });
+
+    // Másolás vágólapra + toast visszajelzés
+    document.getElementById('copyRefBtn').addEventListener('click', () => {
+      const text = document.getElementById('contactRefText').textContent;
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ Hivatkozás vágólapra másolva.');
+      } finally {
+        document.body.removeChild(temp);
+      }
+    });
+
+    // Billentyűzetes forgatás (← / → / Escape)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal('contactModal');
+        closeModal('detailModal');
+        return;
+      }
+      if (!document.getElementById('detailModal').classList.contains('hidden')) {
+        if (e.key === 'ArrowRight') {
+          state.activeAngle = (state.activeAngle + 1) % 8;
+          renderModalGallery();
+        } else if (e.key === 'ArrowLeft') {
+          state.activeAngle = (state.activeAngle + 7) % 8;
+          renderModalGallery();
+        }
+      }
+    });
+
+    // Egérrel húzható / swipe-olható forgatás
+    let dragStartX = null;
+    const galleryStage = document.getElementById('modalGalleryStage');
+
+    const startDrag = (x) => { dragStartX = x; };
+    const moveDrag = (x) => {
+      if (dragStartX === null) return;
+      const delta = x - dragStartX;
+      if (Math.abs(delta) > 38) {
+        state.activeAngle = delta > 0 ? (state.activeAngle + 7) % 8 : (state.activeAngle + 1) % 8;
+        renderModalGallery();
+        dragStartX = x;
+      }
+    };
+    const endDrag = () => { dragStartX = null; };
+
+    galleryStage.addEventListener('mousedown', (e) => startDrag(e.clientX));
+    window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
+    window.addEventListener('mouseup', endDrag);
+
+    galleryStage.addEventListener('touchstart', (e) => startDrag(e.touches[0].clientX), { passive: true });
+    galleryStage.addEventListener('touchmove', (e) => moveDrag(e.touches[0].clientX), { passive: true });
+    galleryStage.addEventListener('touchend', endDrag);
+
+    // Indítás
+    updateCounts();
+    renderGrid();
+  </script>
+</body>
+</html>
